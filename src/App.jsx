@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, OrbitControls, ContactShadows, RoundedBox } from "@react-three/drei";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
-import { useProducts, addOrder } from "./Store.js";
+import { useProducts, addOrder } from "./store.js";
 
 const ACCENT = "#00f0ff";
 const SHOP_NAME = "Nexora"; // change to your shop name
@@ -33,10 +33,6 @@ const PRODUCTS = [
   { id: 8, name: "ROG Strix XG27AQM", cat: "monitor", price: 399, note: "Curved, 165 Hz", img: "/images/8.png",
     desc: "A 32-inch curved monitor with a high refresh rate and immersive viewing experience. Perfect for gaming and entertainment.",
     specs: ["Screen: 32-inch, 2560x1440, Curved", "Refresh Rate: 165 Hz", "Response Time: 1 ms", "Connectivity: HDMI / DisplayPort / USB-C"] },
-  { id: 8, name: "ROG Strix XG27AQM", cat: "monitor", price: 399, note: "Curved, 165 Hz", img: "/images/8.png",
-    desc: "A 32-inch curved monitor with a high refresh rate and immersive viewing experience. Perfect for gaming and entertainment.",
-    specs: ["Screen: 32-inch, 2560x1440, Curved", "Refresh Rate: 165 Hz", "Response Time: 1 ms", "Connectivity: HDMI / DisplayPort / USB-C"] },
-    
 ];
 
 const SHOWCASE = {
@@ -311,7 +307,8 @@ export default function App() {
 
   // The database (your admin) is the main product list. The lists in this file are only a backup for when the server is off.
   const api = useProducts();
-  const useBackup = !api.loaded && api.error; // the server is off and nothing was saved before
+  // The backup list is only for working on your own computer. Online, the shop waits for the server.
+  const useBackup = import.meta.env.DEV && !api.loaded && api.error;
   const shopItems = api.loaded ? api.products.filter((p) => p.section !== "collection") : useBackup ? PRODUCTS : [];
   const collection = api.loaded ? api.products.filter((p) => p.section === "collection") : useBackup ? NEW_ARRIVALS : [];
   const collCats = ["all", ...new Set(collection.map((p) => p.cat))];
@@ -462,7 +459,9 @@ export default function App() {
           </AnimatePresence>
         </motion.div>
         {!api.loaded && api.loading ? (
-          <p className="no-results">Loading products...</p>
+          <p className="no-results">Loading products... (the first visit can take up to a minute while the server wakes up)</p>
+        ) : !api.loaded && api.error && !useBackup ? (
+          <p className="no-results">The server is waking up. Please wait a moment, it keeps trying by itself...</p>
         ) : (
           list.length === 0 && (
             <p className="no-results">
