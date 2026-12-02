@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, OrbitControls, ContactShadows, RoundedBox } from "@react-three/drei";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
-import { useProducts, addOrder } from "./store.js";
+import { useProducts, addOrder } from "./Store.js";
 
 const ACCENT = "#00f0ff";
 const SHOP_NAME = "Nexora"; // change to your shop name
