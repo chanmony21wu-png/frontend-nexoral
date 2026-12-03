@@ -26,14 +26,12 @@ button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 
 /* soft moving glow behind the whole page */
 body::before {
-  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(40% 40% at 18% 18%, rgba(34, 228, 255, 0.13), transparent 70%),
     radial-gradient(35% 35% at 85% 28%, rgba(167, 139, 250, 0.15), transparent 70%),
     radial-gradient(40% 40% at 60% 92%, rgba(255, 92, 225, 0.1), transparent 70%);
-  animation: drift 26s ease-in-out infinite alternate;
 }
-@keyframes drift { to { transform: translate3d(-3%, 4%, 0) scale(1.08); } }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
@@ -236,4 +234,20 @@ p { color: var(--muted); }
 @media (max-width: 800px) {
   .fc-1 { bottom: 4%; }
   .float-card strong { max-width: 150px; font-size: 0.88rem; }
+}
+
+/* ---------- phone safety: nothing may be wider than the screen ---------- */
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+.page { overflow-x: clip; }
+.hero > *, .showcase > *, .grid > *, .arrivals > *, .features > *, .modal > * { min-width: 0; }
+.stage, .stage-img, .tilt, .float { min-width: 0; max-width: 100%; }
+.tilt img { max-width: 100%; }
+.marquee { max-width: 100%; contain: paint; }
+
+@media (max-width: 800px) {
+  .hero, .showcase, .modal { grid-template-columns: minmax(0, 1fr); }
+  .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .nav { margin-left: 0.75rem; margin-right: 0.75rem; }
+  .banner { margin-left: 0.75rem; margin-right: 0.75rem; min-height: 200px; }
+  .chips { gap: 0.4rem; }
 }
