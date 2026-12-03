@@ -6,7 +6,7 @@ import { useProducts, addOrder } from "./Store.js";
 
 const ACCENT = "#00f0ff";
 const SHOP_NAME = "Nexora"; // change to your shop name
-const TELEGRAM = "somakneathidaChheang"; // your Telegram username, without the @ sign
+const TELEGRAM = "doobiestillrizz"; // your Telegram username, without the @ sign
 
 const PRODUCTS = [
   { id: 1, name: "Phantom 75 Keyboard", cat: "keyboard", price: 129, note: "Hot-swappable, wireless", img: "/images/1.png",
